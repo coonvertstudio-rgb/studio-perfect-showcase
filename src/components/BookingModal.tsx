@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { X, Check, ChevronLeft, MessageCircle, Info } from "lucide-react";
-import { SERVICES, PERIODS, NO_PREF, fmtDate, buildBookingMessage, waLink, todayLocal } from "@/lib/salon";
+import { X, Check, ChevronLeft, MessageCircle, Info, Copy } from "lucide-react";
+import { SERVICES, PERIODS, NO_PREF, fmtDate, buildBookingMessage, waLink, todayLocal, SALON } from "@/lib/salon";
+
+import { Button } from "@/components/ui/button";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 
 type StepKey = "service" | "pro" | "prefs" | "summary";
 const LABELS: Record<StepKey, string> = { service: "Serviço", pro: "Profissional", prefs: "Preferências", summary: "Resumo" };
@@ -12,35 +15,35 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
   const [date, setDate] = useState("");
   const [period, setPeriod] = useState("");
   const [notes, setNotes] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
 
   const service = SERVICES.find((s) => s.id === serviceId);
   const hasPros = (service?.pros.length ?? 0) > 0;
   const steps: StepKey[] = hasPros ? ["service", "pro", "prefs", "summary"] : ["service", "prefs", "summary"];
   const idx = steps.indexOf(step);
-  const next = () => setStep(steps[idx + 1]!);
+  const next = () => { const target = steps[idx + 1]; if (target) setStep(target); };
 
   useEffect(() => {
     if (!open) return;
     setServiceId(initialService);
     const s = SERVICES.find((x) => x.id === initialService);
     setStep(s ? (s.pros.length ? "pro" : "prefs") : "service");
-    setPro(NO_PREF); setDate(""); setPeriod(""); setNotes("");
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+    setPro(NO_PREF); setDate(""); setPeriod(""); setNotes(""); setCopyStatus("");
   }, [open, initialService, onClose]);
 
-  const waUrl = useMemo(() => {
-    if (!service) return "";
-    return waLink(buildBookingMessage({ service: service.title, pro: hasPros ? pro : null, date, period, notes }));
-  }, [service, hasPros, pro, date, period, notes]);
+  const message = useMemo(() => service ? buildBookingMessage({ service: service.title, pro: hasPros ? pro : null, date, period, notes }) : "", [service, hasPros, pro, date, period, notes]);
+  const waUrl = waLink(message);
+  const copyRequest = async () => {
+    try { await navigator.clipboard.writeText(message); setCopyStatus("Solicitação copiada."); }
+    catch { setCopyStatus("Não foi possível copiar automaticamente. Selecione a mensagem acima para copiar."); }
+  };
 
   if (!open) return null;
   const today = todayLocal();
 
   const pick = (id: string) => {
-    const s = SERVICES.find((x) => x.id === id)!;
+    const s = SERVICES.find((x) => x.id === id);
+    if (!s) return;
     if (!s.pros.includes(pro)) setPro(NO_PREF);
     setServiceId(id);
     setStep(s.pros.length ? "pro" : "prefs");
@@ -56,18 +59,21 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
   ] : [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-plum/60 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label="Solicitar horário">
-      <div className="flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-card shadow-soft sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+    <DialogPrimitive.Root open={open} onOpenChange={(value) => { if (!value) onClose(); }}>
+      <DialogPrimitive.Portal>
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm" />
+      <DialogPrimitive.Content aria-describedby="booking-description" className="fixed bottom-0 left-1/2 z-50 flex max-h-[92dvh] w-full max-w-lg -translate-x-1/2 flex-col overflow-hidden rounded-t-3xl bg-card shadow-soft sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:rounded-3xl">
         <div className="flex items-center justify-between border-b px-5 py-4">
           <div className="flex items-center gap-2">
-            {idx > 0 && <button onClick={() => setStep(steps[idx - 1]!)} aria-label="Voltar" className="rounded-full p-1.5 hover:bg-muted"><ChevronLeft className="h-5 w-5" /></button>}
+            {idx > 0 && <Button variant="ghost" onClick={() => { const previous = steps[idx - 1]; if (previous) setStep(previous); }} aria-label="Voltar" className="rounded-full p-1.5 hover:bg-muted"><ChevronLeft className="h-5 w-5" /></Button>}
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-primary">Solicitação de horário</p>
-              <h3 className="font-display text-2xl">{LABELS[step]}</h3>
+              <DialogPrimitive.Title className="font-display text-2xl">{LABELS[step]}</DialogPrimitive.Title>
             </div>
           </div>
-          <button onClick={onClose} aria-label="Fechar" className="rounded-full p-2 hover:bg-muted"><X className="h-5 w-5" /></button>
+          <Button variant="ghost" onClick={onClose} aria-label="Fechar" className="rounded-full p-2 hover:bg-muted"><X className="h-5 w-5" /></Button>
         </div>
+        <DialogPrimitive.Description id="booking-description" className="px-5 pt-3 text-xs text-muted-foreground">O salão confirmará a disponibilidade pelo WhatsApp.</DialogPrimitive.Description>
         <div className="flex gap-1.5 px-5 pt-4">
           {[...steps, "wa"].map((s, i) => <div key={s} className={`h-1 flex-1 rounded-full ${i <= idx ? "bg-primary" : "bg-muted"}`} />)}
         </div>
@@ -77,13 +83,13 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
             <div className="grid gap-2">
               <p className="mb-1 text-sm text-muted-foreground">Escolha o serviço. Depois, se quiser, indique data e período — tudo é confirmado pelo salão no WhatsApp.</p>
               {SERVICES.map((s) => (
-                <button key={s.id} onClick={() => pick(s.id)} className={`flex items-center gap-3 rounded-2xl border p-2 text-left transition hover:border-primary ${serviceId === s.id ? "border-primary bg-secondary" : ""}`}>
+                <Button variant="ghost" key={s.id} onClick={() => pick(s.id)} className={`flex items-center gap-3 rounded-2xl border p-2 text-left transition hover:border-primary ${serviceId === s.id ? "border-primary bg-secondary" : ""}`}>
                   <img src={s.img} alt="" className="h-14 w-14 rounded-xl object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{s.title}</p>
                     <p className="text-xs text-muted-foreground">{s.category} · Valor sob consulta</p>
                   </div>
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -91,9 +97,9 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
           {step === "pro" && service && (
             <div className="grid gap-2">
               {[NO_PREF, ...service.pros].map((p) => (
-                <button key={p} onClick={() => setPro(p)} className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-left transition hover:border-primary ${pro === p ? "border-primary bg-secondary" : ""}`}>
+                <Button variant="ghost" key={p} onClick={() => setPro(p)} className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-left transition hover:border-primary ${pro === p ? "border-primary bg-secondary" : ""}`}>
                   <span className="font-medium">{p}</span>{pro === p && <Check className="h-4 w-4 text-primary" />}
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -105,14 +111,14 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
                 <span className="text-sm font-medium">Data preferida <span className="text-muted-foreground">(opcional)</span></span>
                 <div className="flex gap-2">
                   <input type="date" min={today} value={date} onChange={(e) => { const v = e.target.value; setDate(v && v < today ? "" : v); }} className="h-11 min-w-0 flex-1 rounded-xl border bg-background px-3" />
-                  {date && <button onClick={() => setDate("")} className="rounded-xl border px-3 text-sm hover:bg-muted">Limpar</button>}
+                  {date && <Button variant="ghost" onClick={() => setDate("")} className="rounded-xl border px-3 text-sm hover:bg-muted">Limpar</Button>}
                 </div>
               </label>
               <div className="grid gap-1.5">
                 <span className="text-sm font-medium">Período preferido <span className="text-muted-foreground">(opcional)</span></span>
                 <div className="grid grid-cols-2 gap-2">
                   {PERIODS.map((p) => (
-                    <button key={p} aria-pressed={period === p} onClick={() => setPeriod(period === p ? "" : p)} className={`rounded-xl border px-4 py-3 text-sm transition hover:border-primary ${period === p ? "border-primary bg-secondary font-medium" : ""}`}>{p}</button>
+                    <Button variant="ghost" key={p} aria-pressed={period === p} onClick={() => setPeriod(period === p ? "" : p)} className={`rounded-xl border px-4 py-3 text-sm transition hover:border-primary ${period === p ? "border-primary bg-secondary font-medium" : ""}`}>{p}</Button>
                   ))}
                 </div>
               </div>
@@ -134,22 +140,33 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
               </dl>
               <div className="flex gap-3 rounded-2xl bg-secondary p-4 text-sm text-secondary-foreground">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <p>Isto é uma solicitação, não um agendamento confirmado. A disponibilidade será confirmada pelo salão no WhatsApp.</p>
+                <p>Isto é uma solicitação, não um agendamento confirmado. Pedido demonstrativo enviado à Convert Studio, não a um salão real.</p>
               </div>
+              <label className="grid gap-2 text-sm font-medium">Mensagem da solicitação
+                <textarea readOnly value={message} rows={8} className="w-full rounded-xl border bg-background p-3 text-sm font-normal" />
+              </label>
+              {!waUrl && <p className="text-xs text-muted-foreground">Modo de demonstração: o número de WhatsApp precisa ser configurado. Você pode revisar e copiar sua solicitação.</p>}
+              <p role="status" className="text-xs text-muted-foreground">{copyStatus}</p>
             </div>
           )}
         </div>
 
         <div className="border-t px-5 py-4">
-          {(step === "pro" || step === "prefs") && <button onClick={next} className="h-12 w-full rounded-full bg-primary font-medium text-primary-foreground hover:opacity-90">{step === "prefs" ? "Ver resumo" : "Continuar"}</button>}
+          {(step === "pro" || step === "prefs") && <Button variant="ghost" onClick={next} className="h-12 w-full rounded-full bg-primary font-medium text-primary-foreground hover:opacity-90">{step === "prefs" ? "Ver resumo" : "Continuar"}</Button>}
           {step === "summary" && (
-            <a href={waUrl} target="_blank" rel="noopener noreferrer" data-testid="wa-link" className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand font-medium text-primary-foreground hover:opacity-90">
-              <MessageCircle className="h-5 w-5" /> Enviar solicitação pelo WhatsApp
-            </a>
+            <div className="grid gap-2">
+              <p className="text-center text-xs text-muted-foreground">{waUrl ? "Revise e envie sua solicitação pelo WhatsApp." : "Revise e copie sua solicitação."}</p>
+              {waUrl && <Button asChild className="h-auto min-h-12 w-full whitespace-normal rounded-full bg-brand text-center font-medium text-primary-foreground hover:opacity-90">
+                <a href={waUrl} target="_blank" rel="noopener noreferrer" data-testid="wa-link"><MessageCircle className="h-5 w-5" /> Enviar demonstração pelo WhatsApp</a>
+              </Button>}
+              <Button variant="outline" onClick={copyRequest} className="w-full rounded-full"><Copy /> Copiar solicitação</Button>
+              {waUrl && <p className="text-center text-xs text-muted-foreground">Destino: {SALON.contactLabel} · pedido de demonstração.</p>}
+            </div>
           )}
           {step === "service" && <p className="text-center text-xs text-muted-foreground">Escolha um serviço para continuar</p>}
         </div>
-      </div>
-    </div>
+      </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
   );
 }
