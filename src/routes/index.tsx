@@ -254,7 +254,7 @@ function GoogleReview() {
         </Button>
       </div>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-[calc(100%-2rem)] rounded-3xl bg-card shadow-soft sm:max-w-lg">
+        <DialogContent className="max-w-[calc(100%_-_2rem)] rounded-3xl bg-card shadow-soft sm:max-w-lg">
           <DialogTitle className="font-display text-2xl">Avaliar no Google</DialogTitle>
           <DialogDescription>Esta é uma demonstração da Convert Studio. Em um site real, este botão direciona as clientes à página de avaliações do estabelecimento no Google.</DialogDescription>
           <DialogClose asChild><Button className="rounded-full">Fechar</Button></DialogClose>
@@ -268,7 +268,7 @@ const FAQ = [
   ["Quais serviços para o olhar o Studio Deluxe faz?", "Design de sobrancelhas, cílios e micropigmentação — sobrancelhas e cílios são a especialidade da casa. Escolha o serviço para experimentar a solicitação de horário."],
   ["Vocês fazem progressiva e coloração?", "Sim. Na parte de cabelos, o salão divulga progressiva (o “liso perfeito”), coloração, ombré hair, corte, escova e penteados."],
   ["Quanto custa?", "Os valores são informados pelo salão, conforme o serviço escolhido. Nesta demonstração, você pode revisar uma solicitação sem confirmar um agendamento."],
-  ["Como solicito um horário?", "Escolha o serviço e informe suas preferências em “Solicitar horário”. Nesta demonstração, revise e copie o pedido. Em um site real, o salão confirmará a disponibilidade pelo WhatsApp."],
+  ["Como solicito um horário?", "Escolha o serviço e informe suas preferências em “Solicitar horário”. Nesta demonstração, revise o pedido e envie à Convert Studio ou copie a mensagem. Em um site real, o salão confirmará a disponibilidade pelo WhatsApp."],
 ];
 
 function Faq() {
