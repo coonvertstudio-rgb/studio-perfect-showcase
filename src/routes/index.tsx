@@ -1,21 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
-import { ArrowRight, MapPin, Clock, Instagram, Star, ChevronDown, Menu, X, ExternalLink, MessageCircle } from "lucide-react";
-import { SALON, SERVICES, CATEGORIES, WA_INFO, WA_HELP } from "@/lib/salon";
+import { ArrowRight, MapPin, Clock, Star, ChevronDown, Menu, X, ExternalLink, MessageCircle } from "lucide-react";
+import { SALON, SERVICES, CATEGORIES } from "@/lib/salon";
 import { BookingModal } from "@/components/BookingModal";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import before from "@/assets/hair-before.png";
 import after from "@/assets/hair-after.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Studio Santana — Sobrancelhas, cílios e liso perfeito na Várzea, Recife" },
-      { name: "description", content: "Design de sobrancelhas, cílios, micropigmentação, progressiva, unhas e maquiagem na Várzea, Recife. Solicite seu horário pelo WhatsApp." },
-      { property: "og:title", content: "Studio Santana — Várzea, Recife" },
-      { property: "og:description", content: "Master em sobrancelhas e cílios. O liso perfeito você encontra aqui." },
+      { title: "Studio Deluxe — Sobrancelhas, cílios e o liso perfeito" },
+      { name: "description", content: "Studio Deluxe — Beleza & Estética. Demonstração da Convert Studio com serviços de sobrancelhas, cílios, cabelos, unhas e maquiagem." },
+      { property: "og:title", content: "Studio Deluxe — Beleza & Estética" },
+      { property: "og:description", content: "Sobrancelhas, cílios e o liso perfeito. Conheça a demonstração de beleza da Convert Studio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://studio-perfect-showcase.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://studio-perfect-showcase.lovable.app/" }],
   }),
   component: Index,
 });
@@ -45,8 +49,8 @@ function Index() {
 function Logo() {
   return (
     <a href="#" className="leading-none">
-      <span className="block font-display text-2xl font-semibold tracking-tight">Studio <em className="text-brand">Santana</em></span>
-      <span className="mt-1 block text-[10px] uppercase tracking-[0.3em] whitespace-nowrap text-muted-foreground">Beleza · Várzea, Recife</span>
+      <span className="block font-display text-2xl font-semibold tracking-tight">Studio <em className="text-brand">Deluxe</em></span>
+      <span className="mt-1 block text-[10px] uppercase tracking-[0.3em] whitespace-nowrap text-muted-foreground">Beleza & Estética</span>
     </a>
   );
 }
@@ -81,7 +85,7 @@ function Hero({ onBook }: { onBook: () => void }) {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[1.1fr_1fr] md:py-20">
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-xs uppercase tracking-[0.2em] text-primary">
-            <MapPin className="h-3.5 w-3.5" /> Várzea · Recife
+            <MapPin className="h-3.5 w-3.5" /> Estúdio demonstrativo
           </p>
           <h1 className="font-display text-5xl leading-[0.98] sm:text-6xl lg:text-7xl">
             Sobrancelhas, cílios e <em className="text-brand">o liso perfeito.</em>
@@ -95,8 +99,8 @@ function Hero({ onBook }: { onBook: () => void }) {
             </button>
             <a href="#servicos" className="rounded-full border bg-card px-7 py-3.5 font-medium transition hover:border-primary">Ver serviços</a>
           </div>
-          <a href={WA_INFO} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
-            <MessageCircle className="h-4 w-4" /> Falar com o salão
+          <a href={SALON.contact} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
+            <MessageCircle className="h-4 w-4" /> Falar com a Convert Studio
           </a>
           <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground"><Clock className="h-4 w-4 shrink-0 text-primary" /> {SALON.hours}</p>
         </div>
@@ -115,7 +119,7 @@ function Hero({ onBook }: { onBook: () => void }) {
 
 function ServiceMarquee() {
   return (
-    <div className="overflow-hidden border-y border-primary-foreground/25 bg-primary py-3.5 text-primary-foreground md:py-[18px]" aria-label="Serviços do Studio Santana">
+    <div className="overflow-hidden border-y border-primary-foreground/25 bg-primary py-3.5 text-primary-foreground md:py-[18px]" aria-label="Serviços do Studio Deluxe">
       <div className="marquee-track flex w-max font-display text-xl uppercase tracking-[0.14em] sm:text-2xl">
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center gap-7 pr-7" aria-hidden={copy === 1}>
@@ -171,7 +175,7 @@ function Services({ onBook }: { onBook: (id: string) => void }) {
         </div>
         <p className="mt-8 text-center text-sm text-muted-foreground">
           Não sabe qual escolher?{" "}
-          <a href={WA_HELP} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">Fale com o salão.</a>
+          <Button variant="link" onClick={() => onBook("")} className="h-auto p-0 font-medium">Veja as opções.</Button>
         </p>
       </div>
     </section>
@@ -218,7 +222,7 @@ function Reviews() {
             <span className="font-display text-5xl">4,9</span>
             <div>
               <div className="flex text-primary">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-              <p className="text-xs opacity-70">Nota pública no Google</p>
+              <p className="text-xs opacity-70">Classificação demonstrativa</p>
             </div>
           </div>
         </div>
@@ -230,33 +234,41 @@ function Reviews() {
             </figure>
           ))}
         </div>
-        <p className="mt-6 text-xs opacity-60">Avaliações públicas de clientes no Google.</p>
+        <p className="mt-6 text-xs opacity-60">Depoimentos ilustrativos para demonstração.</p>
       </div>
     </section>
   );
 }
 
 function GoogleReview() {
+  const [open, setOpen] = useState(false);
   return (
     <section className="px-5 py-12">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-5 rounded-3xl border bg-card px-6 py-8 text-center shadow-soft sm:flex-row sm:text-left">
         <div className="flex-1">
-          <h3 className="font-display text-3xl">Já foi atendida no Studio Santana?</h3>
+          <h3 className="font-display text-3xl">Já foi atendida no Studio Deluxe?</h3>
           <p className="mt-1 text-sm text-muted-foreground">Sua avaliação ajuda outras clientes a nos encontrarem.</p>
         </div>
-        <a href={SALON.maps} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-primary px-6 py-3 font-medium text-primary hover:bg-primary hover:text-primary-foreground">
+        <Button variant="outline" onClick={() => setOpen(true)} className="h-auto inline-flex shrink-0 items-center gap-2 rounded-full border border-primary px-6 py-3 font-medium text-primary hover:bg-primary hover:text-primary-foreground">
           <Star className="h-4 w-4" /> Avaliar no Google
-        </a>
+        </Button>
       </div>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-w-[calc(100%_-_2rem)] rounded-3xl bg-card shadow-soft sm:max-w-lg">
+          <DialogTitle className="font-display text-2xl">Avaliar no Google</DialogTitle>
+          <DialogDescription>Esta é uma demonstração da Convert Studio. Em um site real, este botão direciona as clientes à página de avaliações do estabelecimento no Google.</DialogDescription>
+          <DialogClose asChild><Button className="rounded-full">Fechar</Button></DialogClose>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
 
 const FAQ = [
-  ["Quais serviços para o olhar o Studio Santana faz?", "Design de sobrancelhas, cílios e micropigmentação — sobrancelhas e cílios são a especialidade da casa. Se estiver em dúvida entre eles, fale com o salão pelo WhatsApp."],
+  ["Quais serviços para o olhar o Studio Deluxe faz?", "Design de sobrancelhas, cílios e micropigmentação — sobrancelhas e cílios são a especialidade da casa. Escolha o serviço para experimentar a solicitação de horário."],
   ["Vocês fazem progressiva e coloração?", "Sim. Na parte de cabelos, o salão divulga progressiva (o “liso perfeito”), coloração, ombré hair, corte, escova e penteados."],
-  ["Quanto custa?", "Os valores são informados pelo salão, conforme o serviço escolhido. Pergunte pelo WhatsApp ou envie sua solicitação de horário."],
-  ["Como solicito um horário?", "Você pode escolher o serviço e informar suas preferências em “Solicitar horário”, ou falar direto com o salão. A confirmação do horário acontece sempre pelo WhatsApp."],
+  ["Quanto custa?", "Os valores são informados pelo salão, conforme o serviço escolhido. Nesta demonstração, você pode revisar uma solicitação sem confirmar um agendamento."],
+  ["Como solicito um horário?", "Escolha o serviço e informe suas preferências em “Solicitar horário”. Nesta demonstração, revise o pedido e envie à Convert Studio ou copie a mensagem. Em um site real, o salão confirmará a disponibilidade pelo WhatsApp."],
 ];
 
 function Faq() {
@@ -288,14 +300,14 @@ function Footer() {
           <Logo />
           <p className="mt-3 text-sm text-muted-foreground">{SALON.tagline}.</p>
         </div>
-        <a href={SALON.maps} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-sm hover:text-primary"><MapPin className="h-4 w-4 shrink-0 text-primary" />{SALON.address}</a>
+        <p className="flex gap-3 text-sm"><MapPin className="h-4 w-4 shrink-0 text-primary" />{SALON.address}</p>
         <div className="grid content-start gap-3 text-sm">
           <p className="flex gap-3"><Clock className="h-4 w-4 shrink-0 text-primary" />{SALON.hours}</p>
-          <a href={WA_INFO} target="_blank" rel="noopener noreferrer" className="flex gap-3 font-medium text-primary hover:underline"><MessageCircle className="h-4 w-4 shrink-0" />Falar com o salão · {SALON.whatsappLabel}</a>
+          <a href={SALON.contact} target="_blank" rel="noopener noreferrer" className="flex gap-3 font-medium text-primary hover:underline"><MessageCircle className="h-4 w-4 shrink-0" />Falar com a Convert Studio</a>
         </div>
-        <a href={SALON.instagram} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-sm hover:text-primary"><Instagram className="h-4 w-4 shrink-0 text-primary" />{SALON.instagramHandle} <ExternalLink className="h-3 w-3" /></a>
+        <a href={SALON.contact} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-sm hover:text-primary">{SALON.contactLabel} <ExternalLink className="h-3 w-3" /></a>
       </div>
-      <p className="border-t py-5 text-center text-xs text-muted-foreground">© {SALON.name}</p>
+      <p className="border-t py-5 text-center text-xs text-muted-foreground">Studio Deluxe — site demonstrativo desenvolvido pela Convert Studio.</p>
     </footer>
   );
 }

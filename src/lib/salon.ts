@@ -8,21 +8,17 @@ import unhas from "@/assets/ss-unhas.jpg";
 import make from "@/assets/ss-make.jpg";
 
 export const SALON = {
-  name: "Studio Santana",
-  tagline: "Minha missão é te deixar ainda mais linda",
-  address: "R. Barão de Muribeca, 128 — Várzea, Recife/PE",
-  hours: "Ter a sex · 9h às 18h  ·  Sáb · 8h às 17h",
-  whatsapp: "5581987670016",
-  whatsappLabel: "(81) 98767-0016",
-  instagram: "https://www.instagram.com/studiosantana02/",
-  instagramHandle: "@studiosantana02",
-  maps: "https://www.google.com/maps/search/?api=1&query=Studio+Santana+R.+Bar%C3%A3o+de+Muribeca+128+V%C3%A1rzea+Recife",
+  name: "Studio Deluxe",
+  tagline: "Beleza e cuidado para te deixar ainda mais linda",
+  address: "Studio Deluxe · Estúdio demonstrativo",
+  hours: "Atendimento com hora marcada",
+  whatsapp: "5582991730616",
+  contact: "https://convertstudio.com.br/",
+  contactLabel: "Convert Studio",
   heroImg: hero,
 };
 
-export const waLink = (msg: string) => `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(msg)}`;
-export const WA_INFO = waLink("Olá! Vim pelo site e gostaria de mais informações sobre os serviços.");
-export const WA_HELP = waLink("Olá! Vi os trabalhos no site e gostaria de ajuda para escolher um serviço.");
+export const waLink = (msg: string) => SALON.whatsapp ? `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(msg)}` : null;
 
 export type Category = "Olhar" | "Cabelos" | "Unhas & make";
 
@@ -51,7 +47,8 @@ export function fmtDate(d: string) {
 
 export function buildBookingMessage(o: { service: string; pro?: string | null; date: string; period: string; notes: string }) {
   return [
-    `Olá, ${SALON.name}! Gostaria de solicitar um horário:`,
+    `Pedido de demonstração — ${SALON.name}`,
+    `Olá! Gostaria de solicitar um horário:`,
     ``,
     `• Serviço: ${o.service}`,
     ...(o.pro ? [`• Profissional: ${o.pro}`] : []),
