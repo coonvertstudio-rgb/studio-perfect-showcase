@@ -9,10 +9,10 @@ import make from "@/assets/ss-make.jpg";
 
 export const SALON = {
   name: "Studio Deluxe",
-  tagline: "Minha missão é te deixar ainda mais linda",
+  tagline: "Beleza e cuidado para te deixar ainda mais linda",
   address: "Studio Deluxe · Estúdio demonstrativo",
   hours: "Atendimento com hora marcada",
-  whatsapp: "",
+  whatsapp: "5582991730616",
   contact: "https://convertstudio.com.br/",
   contactLabel: "Convert Studio",
   heroImg: hero,
