@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV = [["Serviços", "#servicos"], ["Resultados", "#antes-depois"], ["Avaliações", "#avaliacoes"], ["Dúvidas", "#faq"], ["Localização", "#localizacao"]];
+const NAV = [["Serviços", "#servicos"], ["Resultados", "#antes-depois"], ["Diferenciais", "#diferenciais"], ["Avaliações", "#avaliacoes"], ["Dúvidas", "#faq"], ["Localização", "#localizacao"]];
 
 function Index() {
   const [modal, setModal] = useState<{ open: boolean; service: string | null }>({ open: false, service: null });
