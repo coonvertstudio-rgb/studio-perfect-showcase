@@ -18,6 +18,16 @@ export const SALON = {
   heroImg: hero,
 };
 
+
+export const PRODUCT = {
+  isOwnConvertStudioDemo: true,
+  label: "Produto demonstrativo próprio da Convert Studio",
+  instagram: "",
+  googleReviewsUrl: "",
+  mapsEmbedUrl: "",
+  directionsUrl: "",
+};
+
 export const waLink = (msg: string) => SALON.whatsapp ? `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(msg)}` : null;
 
 export type Category = "Olhar" | "Cabelos" | "Unhas & make";
