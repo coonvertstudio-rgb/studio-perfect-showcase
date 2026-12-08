@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
 import { ArrowRight, MapPin, Clock, Star, ChevronDown, Menu, X, ExternalLink, MessageCircle } from "lucide-react";
-import { SALON, SERVICES, CATEGORIES, PRODUCT } from "@/lib/salon";
+import { SALON, SERVICES, CATEGORIES, PRODUCT, PORTFOLIO, validatePortfolio } from "@/lib/salon";
 import { BookingModal } from "@/components/BookingModal";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
@@ -147,8 +147,9 @@ function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: React.R
 }
 
 function Services({ onBook }: { onBook: (id: string) => void }) {
+  validatePortfolio(PORTFOLIO);
   const [cat, setCat] = useState<(typeof CATEGORIES)[number]>("Todos");
-  const list = cat === "Todos" ? SERVICES : SERVICES.filter((s) => s.category === cat);
+  const list = cat === "Todos" ? PORTFOLIO : PORTFOLIO.filter((card) => card.category === cat);
   return (
     <section id="servicos" className="scroll-mt-20 bg-secondary/50 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5">
@@ -169,7 +170,7 @@ function Services({ onBook }: { onBook: (id: string) => void }) {
                 <h3 className="font-display text-2xl leading-tight">{s.title}</h3>
                 <p className="mt-2 flex-1 text-sm text-muted-foreground">{s.copy}</p>
                 <p className="mt-4 text-xs uppercase tracking-wider text-primary">Valor sob consulta</p>
-                <button onClick={() => onBook(s.id)} className="mt-3 rounded-full border border-primary px-4 py-2.5 text-sm font-medium text-primary transition hover:bg-primary hover:text-primary-foreground">{s.cta}</button>
+                <button onClick={() => onBook(s.serviceId)} className="mt-3 rounded-full border border-primary px-4 py-2.5 text-sm font-medium text-primary transition hover:bg-primary hover:text-primary-foreground">Solicitar horário</button>
               </div>
             </article>
           ))}
