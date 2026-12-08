@@ -13,8 +13,8 @@
 
 ## Próximas melhorias
 - [ ] **Pré-agendamento multi-serviço:** permitir selecionar mais de um serviço, acrescentar observações e revisar um resumo único antes de enviar pelo WhatsApp. Hoje o fluxo seleciona um serviço por vez.
-- [ ] **Resultados:** permitir múltiplos pares de antes/depois, com legenda e procedimento associados a cada par.
-- [ ] **Privacidade opcional:** componente/rota para política fornecida ou validada pelo cliente. O conteúdo jurídico não será copiado entre clientes nem tratado como texto padrão universal.
+- [x] **Antes e depois padrão:** manter o par visual de cabelo já presente no Studio Deluxe como padrão de demonstração para todas as adaptações iniciais. Não trocar durante a qualificação ou prévia. A substituição só acontece se o cliente solicitar, após o fechamento.
+- [ ] **Resultados adicionais:** permitir outros pares de antes/depois apenas como personalização solicitada pelo cliente após o fechamento.
 - [ ] **Configuração por negócio:** concentrar todos os textos, dados comerciais, links, serviços, imagens, avaliações e diferenciais em uma configuração única.
 - [ ] **Catálogo visual:** manter de 6 a 8 cards em prévias e 8 na oferta completa. Cards representam trabalhos distintos; categorias podem repetir.
 - [ ] **Revisão mobile:** conferir espaçamento, navegação, cards, modais e CTAs em telas pequenas.
@@ -30,3 +30,8 @@
 - O Dallacqua é referência de arquitetura e experiência; não copiar sua identidade, imagens, textos, avaliações, informações comerciais ou política de privacidade.
 - Não alterar projetos de clientes durante a evolução deste produto.
 - Não publicar mudanças em produção antes da revisão final.
+
+## Diretrizes comerciais do produto
+- O Studio Deluxe não precisa incluir política de privacidade como seção padrão.
+- O par de imagens de antes/depois já existente é parte fixa da apresentação visual padrão do produto e deve ser preservado nas adaptações iniciais.
+- Só substituir o par padrão quando o cliente solicitar a personalização após o fechamento.
