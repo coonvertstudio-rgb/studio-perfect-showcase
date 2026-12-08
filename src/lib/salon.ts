@@ -32,6 +32,25 @@ export const waLink = (msg: string) => SALON.whatsapp ? `https://wa.me/${SALON.w
 
 export type Category = "Olhar" | "Cabelos" | "Unhas & make";
 
+/** Portfolio highlight: each card is a distinct visual result; categories may repeat. */
+export type PortfolioCard = { id: string; title: string; category: Category; copy: string; img: string; serviceId: string; };
+
+export const PORTFOLIO: PortfolioCard[] = [
+  { id: "design-sobrancelhas", title: "Design de sobrancelhas", category: "Olhar", copy: "Design personalizado para valorizar o olhar.", img: hero, serviceId: "sobrancelhas" },
+  { id: "micropigmentacao", title: "Micropigmentação", category: "Olhar", copy: "Pigmentação com desenho pensado para cada rosto.", img: micro, serviceId: "micropigmentacao" },
+  { id: "cilios", title: "Cílios", category: "Olhar", copy: "Realce do olhar com atendimento especializado.", img: cilios, serviceId: "cilios" },
+  { id: "progressiva", title: "Progressiva", category: "Cabelos", copy: "Fios alinhados e acabamento liso.", img: liso, serviceId: "progressiva" },
+  { id: "coloracao", title: "Coloração & ombré hair", category: "Cabelos", copy: "Cor e iluminação para renovar o visual.", img: coloracao, serviceId: "coloracao" },
+  { id: "corte-escova", title: "Corte & escova", category: "Cabelos", copy: "Corte e finalização para o dia a dia.", img: corte, serviceId: "corte" },
+  { id: "unhas", title: "Manicure & pedicure", category: "Unhas & make", copy: "Cuidados e acabamento para mãos e pés.", img: unhas, serviceId: "unhas" },
+  { id: "make-penteado", title: "Maquiagem & penteados", category: "Unhas & make", copy: "Produção para ocasiões especiais.", img: make, serviceId: "make" },
+];
+
+export function validatePortfolio(cards: readonly PortfolioCard[]) {
+  if (cards.length < 6 || cards.length > 8) throw new Error("A prévia deve apresentar de 6 a 8 cards; a oferta completa utiliza 8.");
+  if (new Set(cards.map((card) => card.id)).size !== cards.length) throw new Error("Os IDs dos cards do portfólio devem ser únicos.");
+}
+
 export type Service = { id: string; title: string; short: string; category: Category; copy: string; cta: string; img: string; pros: string[] };
 
 export const SERVICES: Service[] = [
