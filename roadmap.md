@@ -1,37 +1,39 @@
-# Studio Deluxe — evolução do produto próprio da Convert Studio
+# Studio Deluxe — checklist do template-base
 
-## Estrutura existente
-- [x] Header responsivo, Hero, letreiro e vitrine de serviços.
-- [x] Comparador interativo de antes e depois.
-- [x] Avaliações demonstrativas e FAQ.
-- [x] Pré-agendamento via WhatsApp com confirmação humana.
-- [x] Seção de localização configurável.
-- [x] CTA de avaliação no Google e CTA do Instagram em blocos separados.
-- [x] Seção de autoridade/história com título, texto e destaque configuráveis.
-- [x] Resumo de reputação configurável; sem nota/quantidade fictícias exibidas como reais.
-- [x] Identificação do Studio Deluxe como produto demonstrativo próprio da Convert Studio.
+## Estrutura padrão
+- [x] Header responsivo com CTA “Agendar”.
+- [x] Hero, letreiro e vitrine de serviços.
+- [x] Grade de 6–8 cards de trabalhos visuais, com categorias repetíveis.
+- [x] CTA de orientação por telefone fixo configurável.
+- [x] Seção opcional de marcas/produtos profissionais, exibida quando configurada.
+- [x] Comparador antes/depois com o par visual padrão de cabelo.
+- [x] Seção de autoridade/diferenciais configurável.
+- [x] Avaliações demonstrativas e link configurável do Google Reviews.
+- [x] CTA independente para Instagram com texto e perfil configuráveis.
+- [x] FAQ.
+- [x] Localização e contato com mapa incorporado, rota, telefone e horário configuráveis.
+- [x] Pré-agendamento pelo WhatsApp com confirmação humana.
+- [x] Rodapé.
 
-## Próximas melhorias
-- [ ] **Pré-agendamento multi-serviço:** permitir selecionar mais de um serviço, acrescentar observações e revisar um resumo único antes de enviar pelo WhatsApp. Hoje o fluxo seleciona um serviço por vez.
-- [x] **Antes e depois padrão:** manter o par visual de cabelo já presente no Studio Deluxe como padrão de demonstração para todas as adaptações iniciais. Não trocar durante a qualificação ou prévia. A substituição só acontece se o cliente solicitar, após o fechamento.
-- [ ] **Resultados adicionais:** permitir outros pares de antes/depois apenas como personalização solicitada pelo cliente após o fechamento.
-- [ ] **Configuração por negócio:** concentrar todos os textos, dados comerciais, links, serviços, imagens, avaliações e diferenciais em uma configuração única.
-- [ ] **Catálogo visual:** manter de 6 a 8 cards em prévias e 8 na oferta completa. Cards representam trabalhos distintos; categorias podem repetir.
-- [ ] **Revisão mobile:** conferir espaçamento, navegação, cards, modais e CTAs em telas pequenas.
+## Melhorias futuras
+- [ ] Pré-agendamento multi-serviço, observações e resumo único.
+- [ ] Configuração visual completa de identidade (cores, fontes, logo e imagens) em um único objeto de tema.
+- [ ] Automatizar a geração de ZIP por salão a partir da configuração preenchida.
+- [ ] Revisão mobile, acessibilidade e testes end-to-end.
+
+## Regras comerciais e de adaptação
+- Este repositório é a fonte única do produto Studio Deluxe.
+- Receber o link público do Instagram como ponto de partida da pesquisa e adaptação.
+- Usar apenas dados públicos confirmados; dados ausentes ficam pendentes, nunca inventados.
+- O CTA telefônico aparece quando o número fixo está configurado.
+- A seção de marcas aparece somente quando há marcas/produtos confirmados.
+- O par de antes/depois padrão de cabelo deve ser preservado nas prévias e adaptações iniciais. Só substituir se o cliente solicitar após o fechamento.
+- Política de privacidade não é parte obrigatória do template.
+- Imagens, textos, avaliações, identidade e dados comerciais de um negócio não podem ser reutilizados como se pertencessem a outro.
+- Pré-agendamento é solicitação sujeita à confirmação, não reserva automática.
 
 ## Critérios de aceite
-- [ ] Testar navegação, filtros, FAQ, comparador, CTA Google, CTA Instagram e localização.
-- [ ] Testar pré-agendamento completo, mensagem e destino WhatsApp.
-- [ ] Confirmar que reputação, história, localização e avaliações são dados reais quando usados em projetos de clientes.
-- [ ] Executar lint, testes e build antes de qualquer publicação.
-
-## Regras de trabalho
-- Este repositório é a fonte principal do produto Studio Deluxe.
-- O Dallacqua é referência de arquitetura e experiência; não copiar sua identidade, imagens, textos, avaliações, informações comerciais ou política de privacidade.
-- Não alterar projetos de clientes durante a evolução deste produto.
-- Não publicar mudanças em produção antes da revisão final.
-
-## Diretrizes comerciais do produto
-- O Studio Deluxe não precisa incluir política de privacidade como seção padrão.
-- O par de imagens de antes/depois já existente é parte fixa da apresentação visual padrão do produto e deve ser preservado nas adaptações iniciais.
-- Só substituir o par padrão quando o cliente solicitar a personalização após o fechamento.
+- [ ] Confirmar telefone, Instagram, Google Reviews, mapa e rota com dados do salão.
+- [ ] Testar formulário de pré-agendamento e mensagem final.
+- [ ] Testar exibição condicional de marcas e CTA telefônico.
+- [ ] Executar lint, testes e build antes de entregar/publicar.
