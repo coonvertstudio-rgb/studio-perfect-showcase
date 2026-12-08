@@ -47,3 +47,8 @@ Preservar a arquitetura visual e o fluxo já implementado. Adaptar nome, identid
 ## Desenvolvimento
 
 Projeto React 19 + TypeScript, TanStack Start, Tailwind CSS e componentes shadcn/ui. O código-fonte é sincronizado com Lovable e GitHub.
+
+## Diretrizes de adaptação
+- O comparador de antes/depois usa por padrão o par visual de cabelo já incluído no Studio Deluxe. Preserve essas imagens nas prévias e adaptações iniciais.
+- A troca desse par é uma personalização opcional, realizada somente se o cliente solicitar após o fechamento.
+- Política de privacidade não faz parte das seções obrigatórias do template-base.
