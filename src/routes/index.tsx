@@ -155,7 +155,7 @@ function Services({ onBook }: { onBook: (id: string) => void }) {
   return (
     <section id="servicos" className="scroll-mt-20 bg-secondary/50 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionTitle eyebrow="Nossos serviços" title={<>Do olhar <em className="text-brand">aos fios.</em></>} sub="Escolha o serviço e solicite um horário. Os valores são informados pelo salão." />
+        <SectionTitle eyebrow="Nossos serviços" title={<>Do olhar <em className="text-brand">aos fios.</em></>} sub="Escolha o procedimento desejado. Os valores são informados pelo salão." />
         <div className="-mx-5 mb-8 flex snap-x gap-3.5 overflow-x-auto px-5 pb-2 sm:gap-4">
           {CATEGORIES.map((c) => (
             <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`shrink-0 snap-start rounded-full border px-5 py-2.5 text-sm transition ${cat === c ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}>{c}</button>
@@ -177,9 +177,7 @@ function Services({ onBook }: { onBook: (id: string) => void }) {
             </article>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-muted-foreground">
-          {PRODUCT.phoneHref ? <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-3 rounded-3xl border border-primary/15 bg-card px-6 py-7 text-center shadow-soft"><p className="font-display text-2xl">{PRODUCT.phoneHelpTitle}</p><p className="max-w-xl text-sm text-muted-foreground">{PRODUCT.phoneHelpDescription}</p><a href={PRODUCT.phoneHref} className="mt-2 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"><Phone className="h-4 w-4" /> Ligar para {PRODUCT.phoneLabel}</a></div> : <p className="mt-8 text-center text-sm text-muted-foreground">Precisa de orientação? Entre em contato com o salão para escolher o procedimento ideal.</p>}
-        </p>
+        {PRODUCT.phoneHref && <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-3 rounded-3xl border border-primary/15 bg-card px-6 py-7 text-center shadow-soft"><p className="font-display text-2xl">{PRODUCT.phoneHelpTitle}</p><p className="max-w-xl text-sm text-muted-foreground">{PRODUCT.phoneHelpDescription}</p><a href={PRODUCT.phoneHref} className="mt-2 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"><Phone className="h-4 w-4" /> Ligar para {PRODUCT.phoneLabel}</a></div>}
       </div>
     </section>
   );
@@ -309,7 +307,7 @@ const FAQ = [
   ["Quais serviços para o olhar o Studio Deluxe faz?", "Design de sobrancelhas, cílios e micropigmentação — sobrancelhas e cílios são a especialidade da casa. Escolha o serviço para experimentar a solicitação de horário."],
   ["Vocês fazem progressiva e coloração?", "Sim. Na parte de cabelos, o salão divulga progressiva (o “liso perfeito”), coloração, ombré hair, corte, escova e penteados."],
   ["Quanto custa?", "Os valores são informados pelo salão, conforme o serviço escolhido. Nesta demonstração, você pode revisar uma solicitação sem confirmar um agendamento."],
-  ["Como solicito um horário?", "Escolha o serviço e informe suas preferências em “Solicitar horário”. Nesta demonstração, revise o pedido e envie à Convert Studio ou copie a mensagem. Em um site real, o salão confirmará a disponibilidade pelo WhatsApp."],
+  ["Como solicito um horário?", "Escolha o serviço e informe suas preferências em “Agendar”. Nesta demonstração, revise o pedido e envie à Convert Studio ou copie a mensagem. Em um site real, o salão confirmará a disponibilidade pelo WhatsApp."],
 ];
 
 function Faq() {
