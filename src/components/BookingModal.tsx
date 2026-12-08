@@ -14,7 +14,6 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
   const [pro, setPro] = useState(NO_PREF);
   const [date, setDate] = useState("");
   const [period, setPeriod] = useState("");
-  const [time, setTime] = useState("");
   const [notes, setNotes] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
 
@@ -29,10 +28,10 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
     setServiceId(initialService);
     const s = SERVICES.find((x) => x.id === initialService);
     setStep(s ? (s.pros.length ? "pro" : "prefs") : "service");
-    setPro(NO_PREF); setDate(""); setPeriod(""); setTime(""); setNotes(""); setCopyStatus("");
+    setPro(NO_PREF); setDate(""); setPeriod(""); setNotes(""); setCopyStatus("");
   }, [open, initialService, onClose]);
 
-  const message = useMemo(() => service ? buildBookingMessage({ service: service.title, pro: hasPros ? pro : null, date, period, time, notes }) : "", [service, hasPros, pro, date, period, time, notes]);
+  const message = useMemo(() => service ? buildBookingMessage({ service: service.title, pro: hasPros ? pro : null, date, period, notes }) : "", [service, hasPros, pro, date, period, notes]);
   const waUrl = waLink(message);
   const copyRequest = async () => {
     try { await navigator.clipboard.writeText(message); setCopyStatus("Solicitação copiada."); }
@@ -54,7 +53,7 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
     ["Serviço", service.title],
     ...(hasPros ? [["Profissional", pro] as [string, string]] : []),
     ["Data preferida", fmtDate(date)],
-    ["Horário preferido", [period, time].filter(Boolean).join(" · ") || "A combinar"],
+    ["Horário preferido", period || "A combinar"],
     ["Valor", "Sob consulta"],
     ...(notes.trim() ? [["Observação", notes.trim()] as [string, string]] : []),
   ] : [];
@@ -117,16 +116,12 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
               </label>
               <div className="grid gap-1.5">
                 <span className="text-sm font-medium">Período preferido <span className="text-muted-foreground">(opcional)</span></span>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   {PERIODS.map((p) => (
                     <Button variant="ghost" key={p} aria-pressed={period === p} onClick={() => setPeriod(period === p ? "" : p)} className={`rounded-xl border px-4 py-3 text-sm transition hover:border-primary ${period === p ? "border-primary bg-secondary font-medium" : ""}`}>{p}</Button>
                   ))}
                 </div>
               </div>
-              {period && <label className="grid gap-1.5">
-                <span className="text-sm font-medium">Horário específico <span className="text-muted-foreground">(opcional)</span></span>
-                <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="h-11 rounded-xl border bg-background px-3" />
-              </label>}
               <label className="grid gap-1.5">
                 <span className="text-sm font-medium">Observação <span className="text-muted-foreground">(opcional)</span></span>
                 <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Ex.: tenho uma foto de referência, prefiro depois das 15h…" className="rounded-xl border bg-background p-3 text-sm" />
