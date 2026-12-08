@@ -292,9 +292,9 @@ function CommunityCtas() {
         <div className="flex flex-col items-center gap-5 rounded-3xl border border-primary/20 bg-secondary/60 px-6 py-7 text-center shadow-soft sm:flex-row sm:text-left">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-plum text-plum-foreground"><Instagram className="h-7 w-7" /></div>
           <div className="flex-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">No Instagram</p>
-            <h3 className="mt-1 font-display text-2xl">Acompanhe novidades e bastidores</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Veja mais do trabalho, conheça as novidades e fique por dentro do salão.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{PRODUCT.instagramEyebrow}</p>
+            <h3 className="mt-1 font-display text-2xl">{PRODUCT.instagramTitle}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{PRODUCT.instagramDescription} {PRODUCT.instagramHandle}.</p>
           </div>
           {PRODUCT.instagram ? <a href={PRODUCT.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"><Instagram className="h-4 w-4" /> Seguir no Instagram</a> : <span className="rounded-full border px-5 py-3 text-sm text-muted-foreground">Perfil configurável</span>}
         </div>
