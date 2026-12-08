@@ -1,26 +1,39 @@
-# Pixel Perfect Clone
+# Studio Deluxe — Produto demonstrativo da Convert Studio
 
-Implement exactly the screenshot and nothing else
+O Studio Deluxe é uma demonstração própria da Convert Studio: um exemplo navegável de site para negócios de beleza e estética, com vitrine de serviços, apresentação visual, resultados antes/depois, avaliações demonstrativas, FAQ e fluxo de pré-agendamento via WhatsApp.
 
-This project was built with [Lovable](https://lovable.dev).
-a
-**Live app**: https://studio-perfect-showcase.lovable.app
+**Demonstração:** https://studio-deluxy.convertstudio.com.br/
 
-## Build with Lovable
+## Não é um salão cliente
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/7eb21c49-cc76-4a39-b23b-cc5bfd226fa3).
+Studio Deluxe é uma marca/ambiente demonstrativo criado para apresentar o produto. Textos, fotos e elementos visuais ilustrativos servem para comunicar a experiência e as possibilidades da solução. Não apresentar avaliações, endereço, agenda ou trabalhos ilustrativos como fatos de um estabelecimento real.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Estrutura atual
 
-## Development
+- Header responsivo com navegação e CTA de horário.
+- Hero com apresentação e CTA.
+- Letreiro animado com os serviços.
+- Grade de serviços com filtros por categoria.
+- Comparador interativo de antes e depois.
+- Bloco de avaliações demonstrativas.
+- CTA demonstrativo para avaliar no Google.
+- FAQ expansível.
+- Rodapé com contato.
+- Modal de pré-agendamento: escolha do serviço, preferências e resumo.
+- Mensagem final deixa claro que o salão confirma a disponibilidade; não há reserva automática.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Melhorias de produto planejadas
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+- Adicionar localização configurável (endereço, mapa e link de rota), sem inventar dados.
+- Adicionar CTAs de Instagram e avaliação com URLs configuráveis; manter modo demonstrativo quando não houver URL real.
+- Expandir o catálogo visual de trabalhos para 6–8 cards na prévia e 8 na oferta completa. Cards podem repetir a mesma categoria/serviço se mostrarem trabalhos distintos.
+- Separar dados do negócio de conteúdo estrutural, facilitando adaptação para cada cliente.
+- Atualizar textos/metadados da demonstração para identificá-la claramente como produto próprio da Convert Studio.
+
+## Regras de adaptação por cliente
+
+Preservar a arquitetura visual e o fluxo já implementado. Adaptar nome, identidade, serviços, imagens reais autorizadas, avaliações verificadas, endereço/localização, links sociais e WhatsApp. Não transportar dados demonstrativos como se pertencessem ao cliente. Pré-agendamento é solicitação, não reserva confirmada.
+
+## Desenvolvimento
+
+Projeto React 19 + TypeScript, TanStack Start, Tailwind CSS e componentes shadcn/ui. O código-fonte é sincronizado com Lovable e GitHub.
