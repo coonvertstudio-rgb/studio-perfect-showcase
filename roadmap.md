@@ -1,31 +1,32 @@
 # Studio Deluxe — evolução do produto próprio da Convert Studio
 
-## Estado atual
-- [x] Base completa de site para beleza: Header, Hero, letreiro, serviços, antes/depois, avaliações demonstrativas, CTA Google, FAQ, rodapé e modal de pré-agendamento.
-- [x] Identificar o Studio Deluxe como produto/demonstração própria da Convert Studio, não como salão cliente.
-- [x] Preservar imagens ilustrativas de IA na demonstração comercial do produto.
-- [x] Manter pré-agendamento como pedido sujeito à confirmação humana; sem reserva automática.
+## Estrutura existente
+- [x] Header responsivo, Hero, letreiro e vitrine de serviços.
+- [x] Comparador interativo de antes e depois.
+- [x] Avaliações demonstrativas e FAQ.
+- [x] Pré-agendamento via WhatsApp com confirmação humana.
+- [x] Seção de localização configurável.
+- [x] CTA de avaliação no Google e CTA do Instagram em blocos separados.
+- [x] Seção de autoridade/história com título, texto e destaque configuráveis.
+- [x] Resumo de reputação configurável; sem nota/quantidade fictícias exibidas como reais.
+- [x] Identificação do Studio Deluxe como produto demonstrativo próprio da Convert Studio.
 
-## Complementos prioritários
-- [ ] **Catálogo visual:** permitir 6–8 cards em prévias e 8 na oferta completa. Cards são trabalhos/resultados, não necessariamente serviços diferentes; categorias podem repetir. Cada card deve apresentar um trabalho visual distinto.
-- [ ] **Resultados:** padronizar a seção antes/depois para aceitar pares de imagens configuráveis, com tratamento visual consistente e legenda por procedimento.
-- [ ] **Localização:** seção configurável com endereço, mapa incorporado/link de rota e estado opcional; nunca mostrar endereço fictício como real.
-- [ ] **Instagram:** CTA e links configuráveis para perfil/feed do negócio.
-- [ ] **Avaliações:** manter conteúdo ilustrativo no Studio Deluxe; para cliente real, substituir por avaliações verificadas e apontar CTA para o link Google fornecido.
-- [ ] **Configuração por negócio:** concentrar nome, marca, textos, WhatsApp, endereço, horários, Instagram, Google Reviews, serviços e imagens em configuração dedicada, sem espalhar dados do cliente pelos componentes.
-- [ ] **Pré-agendamento:** manter seleção de serviço, preferências, resumo e mensagem WhatsApp; textos e destino devem ser configuráveis e informar claramente que não há reserva automática.
-- [ ] **Conteúdo institucional Convert Studio:** apresentar Studio Deluxe como solução própria demonstrativa e produto que a Convert desenvolve/adapta para salões, sem sugerir que seja site de um cliente.
+## Próximas melhorias
+- [ ] **Pré-agendamento multi-serviço:** permitir selecionar mais de um serviço, acrescentar observações e revisar um resumo único antes de enviar pelo WhatsApp. Hoje o fluxo seleciona um serviço por vez.
+- [ ] **Resultados:** permitir múltiplos pares de antes/depois, com legenda e procedimento associados a cada par.
+- [ ] **Privacidade opcional:** componente/rota para política fornecida ou validada pelo cliente. O conteúdo jurídico não será copiado entre clientes nem tratado como texto padrão universal.
+- [ ] **Configuração por negócio:** concentrar todos os textos, dados comerciais, links, serviços, imagens, avaliações e diferenciais em uma configuração única.
+- [ ] **Catálogo visual:** manter de 6 a 8 cards em prévias e 8 na oferta completa. Cards representam trabalhos distintos; categorias podem repetir.
+- [ ] **Revisão mobile:** conferir espaçamento, navegação, cards, modais e CTAs em telas pequenas.
 
 ## Critérios de aceite
-- [ ] Confirmar responsividade e navegação mobile/desktop.
-- [ ] Confirmar navegação do menu, filtros, cards, comparador antes/depois e FAQ.
-- [ ] Testar pré-agendamento completo, mensagem e telefone de destino.
-- [ ] Testar CTA Instagram, Google Reviews, mapa e links externos.
-- [ ] Verificar ausência de dados demonstrativos apresentados como dados reais de cliente.
+- [ ] Testar navegação, filtros, FAQ, comparador, CTA Google, CTA Instagram e localização.
+- [ ] Testar pré-agendamento completo, mensagem e destino WhatsApp.
+- [ ] Confirmar que reputação, história, localização e avaliações são dados reais quando usados em projetos de clientes.
 - [ ] Executar lint, testes e build antes de qualquer publicação.
 
 ## Regras de trabalho
 - Este repositório é a fonte principal do produto Studio Deluxe.
-- Não reconstruir a solução em outro repositório nem copiar para Fulviane's.
+- O Dallacqua é referência de arquitetura e experiência; não copiar sua identidade, imagens, textos, avaliações, informações comerciais ou política de privacidade.
+- Não alterar projetos de clientes durante a evolução deste produto.
 - Não publicar mudanças em produção antes da revisão final.
-- Para adaptação de cliente, preservar estrutura e UX e trocar apenas conteúdo, identidade, imagens autorizadas e integrações acordadas.
