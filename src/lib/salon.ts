@@ -86,7 +86,7 @@ export const SERVICES: Service[] = [
 ];
 
 export const CATEGORIES: ("Todos" | Category)[] = ["Todos", "Olhar", "Cabelos", "Unhas & make"];
-export const PERIODS = ["Manhã", "Início da tarde", "Fim da tarde"];
+export const PERIODS = ["Manhã (08h às 12h)", "Tarde (12h às 16h)", "Fim da tarde (16h às 19h)"];
 export const NO_PREF = "Sem preferência";
 
 export function fmtDate(d: string) {
@@ -95,7 +95,7 @@ export function fmtDate(d: string) {
   return `${dd}/${m}/${y}`;
 }
 
-export function buildBookingMessage(o: { service: string; pro?: string | null; date: string; period: string; time?: string; notes: string }) {
+export function buildBookingMessage(o: { service: string; pro?: string | null; date: string; period: string; notes: string }) {
   return [
     `Solicitação de horário — ${SALON.name}`,
     `Olá! Gostaria de solicitar um horário:`,
@@ -103,7 +103,7 @@ export function buildBookingMessage(o: { service: string; pro?: string | null; d
     `• Serviço: ${o.service}`,
     ...(o.pro ? [`• Profissional: ${o.pro}`] : []),
     `• Data preferida: ${fmtDate(o.date)}`,
-    `• Horário preferido: ${[o.period, o.time].filter(Boolean).join(" · ") || "A combinar"}`,
+    `• Horário preferido: ${o.period || "A combinar"}`,
     ...(o.notes.trim() ? [`• Observação: ${o.notes.trim()}`] : []),
     ``,
     `Aguardo a confirmação da disponibilidade.`,
