@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
-import { ArrowRight, MapPin, Clock, Star, ChevronDown, Menu, X, ExternalLink, MessageCircle } from "lucide-react";
+import { ArrowRight, Award, MapPin, Clock, Star, ChevronDown, Menu, X, ExternalLink, MessageCircle, Instagram } from "lucide-react";
 import { SALON, SERVICES, CATEGORIES, PRODUCT, PORTFOLIO, validatePortfolio } from "@/lib/salon";
 import { BookingModal } from "@/components/BookingModal";
 import { Button } from "@/components/ui/button";
@@ -37,8 +37,9 @@ function Index() {
       <ServiceMarquee />
       <Services onBook={book} />
       <BeforeAfter />
+      <AuthoritySection />
       <Reviews />
-      <GoogleReview />
+      <CommunityCtas />
       <Faq />
       <LocationSection />
       <Footer />
@@ -205,6 +206,25 @@ function BeforeAfter() {
   );
 }
 
+function AuthoritySection() {
+  return (
+    <section id="diferenciais" className="scroll-mt-20 py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="grid overflow-hidden rounded-3xl border border-primary/15 bg-secondary/60 md:grid-cols-[0.8fr_1.2fr]">
+          <div className="flex min-h-56 flex-col justify-between bg-plum p-7 text-plum-foreground md:min-h-72 md:p-9">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-plum-foreground/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider"><Award className="h-4 w-4" /> {PRODUCT.authorityEyebrow}</span>
+            <p className="font-display text-3xl leading-tight md:text-4xl">{PRODUCT.authorityHighlight}</p>
+          </div>
+          <div className="flex flex-col justify-center p-7 md:p-10">
+            <h2 className="font-display text-3xl leading-tight md:text-4xl">{PRODUCT.authorityTitle}</h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">{PRODUCT.authorityText}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const REVIEWS = [
   "Profissional extremamente competente. Parabéns pelo profissionalismo.",
   "Lugar muito agradável, limpo, profissionais muito competentes e preço bom. Super recomendo!",
@@ -220,11 +240,11 @@ function Reviews() {
             <p className="mb-3 text-xs uppercase tracking-[0.25em] text-blush">Avaliações</p>
             <h2 className="font-display text-4xl leading-tight sm:text-5xl">O que dizem <em>as clientes.</em></h2>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="font-display text-5xl">4,9</span>
+          <div className="flex items-center gap-3 rounded-2xl border border-plum-foreground/15 px-4 py-3">
+            <Star className="h-5 w-5 fill-blush text-blush" />
             <div>
-              <div className="flex text-primary">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-              <p className="text-xs opacity-70">Classificação demonstrativa</p>
+              <p className="font-display text-2xl">{PRODUCT.ratingValue || "Demonstração"}</p>
+              <p className="text-xs opacity-70">{PRODUCT.ratingLabel}{PRODUCT.reviewCount ? ` · ${PRODUCT.reviewCount} avaliações` : ""}</p>
             </div>
           </div>
         </div>
@@ -242,30 +262,26 @@ function Reviews() {
   );
 }
 
-function GoogleReview() {
-  if (!PRODUCT.googleReviewsUrl) {
-    return (
-      <section className="px-5 py-12">
-        <div className="mx-auto flex max-w-4xl flex-col items-center gap-5 rounded-3xl border bg-card px-6 py-8 text-center shadow-soft sm:flex-row sm:text-left">
-          <div className="flex-1">
-            <h3 className="font-display text-3xl">Já conhece um salão como este?</h3>
-            <p className="mt-1 text-sm text-muted-foreground">No projeto de um cliente, este espaço pode levar diretamente à página de avaliações no Google.</p>
-          </div>
-          <span className="rounded-full border px-5 py-3 text-sm text-muted-foreground">Avaliações configuráveis</span>
-        </div>
-      </section>
-    );
-  }
+function CommunityCtas() {
   return (
-    <section className="px-5 py-12">
-      <div className="mx-auto flex max-w-4xl flex-col items-center gap-5 rounded-3xl border bg-card px-6 py-8 text-center shadow-soft sm:flex-row sm:text-left">
-        <div className="flex-1">
-          <h3 className="font-display text-3xl">Seu atendimento merece ser recomendado.</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Conte como foi sua experiência e ajude outras pessoas a conhecerem o salão.</p>
+    <section className="px-5 py-12 md:py-16">
+      <div className="mx-auto grid max-w-4xl gap-5">
+        <div className="flex flex-col items-center gap-5 rounded-3xl border bg-card px-6 py-7 text-center shadow-soft sm:flex-row sm:text-left">
+          <div className="flex-1">
+            <h3 className="font-display text-2xl">Já foi atendida por aqui?</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Sua avaliação ajuda outras pessoas a conhecerem o trabalho do salão.</p>
+          </div>
+          {PRODUCT.googleReviewsUrl ? <a href={PRODUCT.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"><Star className="h-4 w-4" /> Avaliar no Google</a> : <span className="rounded-full border px-5 py-3 text-sm text-muted-foreground">Link do Google configurável</span>}
         </div>
-        <a href={PRODUCT.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-primary px-6 py-3 font-medium text-primary hover:bg-primary hover:text-primary-foreground">
-          <Star className="h-4 w-4" /> Avaliar no Google
-        </a>
+        <div className="flex flex-col items-center gap-5 rounded-3xl border border-primary/20 bg-secondary/60 px-6 py-7 text-center shadow-soft sm:flex-row sm:text-left">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-plum text-plum-foreground"><Instagram className="h-7 w-7" /></div>
+          <div className="flex-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">No Instagram</p>
+            <h3 className="mt-1 font-display text-2xl">Acompanhe novidades e bastidores</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Veja mais do trabalho, conheça as novidades e fique por dentro do salão.</p>
+          </div>
+          {PRODUCT.instagram ? <a href={PRODUCT.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"><Instagram className="h-4 w-4" /> Seguir no Instagram</a> : <span className="rounded-full border px-5 py-3 text-sm text-muted-foreground">Perfil configurável</span>}
+        </div>
       </div>
     </section>
   );
