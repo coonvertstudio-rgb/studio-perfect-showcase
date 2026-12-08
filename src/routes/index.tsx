@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
 import { ArrowRight, MapPin, Clock, Star, ChevronDown, Menu, X, ExternalLink, MessageCircle } from "lucide-react";
-import { SALON, SERVICES, CATEGORIES } from "@/lib/salon";
+import { SALON, SERVICES, CATEGORIES, PRODUCT } from "@/lib/salon";
 import { BookingModal } from "@/components/BookingModal";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
@@ -11,7 +11,7 @@ import after from "@/assets/hair-after.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Studio Deluxe — Sobrancelhas, cílios e o liso perfeito" },
+      { title: "Studio Deluxe — demonstração de produto da Convert Studio" },
       { name: "description", content: "Studio Deluxe — Beleza & Estética. Demonstração da Convert Studio com serviços de sobrancelhas, cílios, cabelos, unhas e maquiagem." },
       { property: "og:title", content: "Studio Deluxe — Beleza & Estética" },
       { property: "og:description", content: "Sobrancelhas, cílios e o liso perfeito. Conheça a demonstração de beleza da Convert Studio." },
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV = [["Serviços", "#servicos"], ["Antes e depois", "#antes-depois"], ["Avaliações", "#avaliacoes"], ["Dúvidas", "#faq"]];
+const NAV = [["Serviços", "#servicos"], ["Resultados", "#antes-depois"], ["Avaliações", "#avaliacoes"], ["Dúvidas", "#faq"], ["Localização", "#localizacao"]];
 
 function Index() {
   const [modal, setModal] = useState<{ open: boolean; service: string | null }>({ open: false, service: null });
@@ -40,6 +40,7 @@ function Index() {
       <Reviews />
       <GoogleReview />
       <Faq />
+      <LocationSection />
       <Footer />
       <BookingModal open={modal.open} initialService={modal.service} onClose={close} />
     </div>
@@ -241,25 +242,30 @@ function Reviews() {
 }
 
 function GoogleReview() {
-  const [open, setOpen] = useState(false);
+  if (!PRODUCT.googleReviewsUrl) {
+    return (
+      <section className="px-5 py-12">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-5 rounded-3xl border bg-card px-6 py-8 text-center shadow-soft sm:flex-row sm:text-left">
+          <div className="flex-1">
+            <h3 className="font-display text-3xl">Já conhece um salão como este?</h3>
+            <p className="mt-1 text-sm text-muted-foreground">No projeto de um cliente, este espaço pode levar diretamente à página de avaliações no Google.</p>
+          </div>
+          <span className="rounded-full border px-5 py-3 text-sm text-muted-foreground">Avaliações configuráveis</span>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="px-5 py-12">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-5 rounded-3xl border bg-card px-6 py-8 text-center shadow-soft sm:flex-row sm:text-left">
         <div className="flex-1">
-          <h3 className="font-display text-3xl">Já foi atendida no Studio Deluxe?</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Sua avaliação ajuda outras clientes a nos encontrarem.</p>
+          <h3 className="font-display text-3xl">Seu atendimento merece ser recomendado.</h3>
+          <p className="mt-1 text-sm text-muted-foreground">Conte como foi sua experiência e ajude outras pessoas a conhecerem o salão.</p>
         </div>
-        <Button variant="outline" onClick={() => setOpen(true)} className="h-auto inline-flex shrink-0 items-center gap-2 rounded-full border border-primary px-6 py-3 font-medium text-primary hover:bg-primary hover:text-primary-foreground">
+        <a href={PRODUCT.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-primary px-6 py-3 font-medium text-primary hover:bg-primary hover:text-primary-foreground">
           <Star className="h-4 w-4" /> Avaliar no Google
-        </Button>
+        </a>
       </div>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-[calc(100%_-_2rem)] rounded-3xl bg-card shadow-soft sm:max-w-lg">
-          <DialogTitle className="font-display text-2xl">Avaliar no Google</DialogTitle>
-          <DialogDescription>Esta é uma demonstração da Convert Studio. Em um site real, este botão direciona as clientes à página de avaliações do estabelecimento no Google.</DialogDescription>
-          <DialogClose asChild><Button className="rounded-full">Fechar</Button></DialogClose>
-        </DialogContent>
-      </Dialog>
     </section>
   );
 }
@@ -292,6 +298,24 @@ function Faq() {
   );
 }
 
+function LocationSection() {
+  const hasMap = Boolean(PRODUCT.mapsEmbedUrl);
+  return (
+    <section id="localizacao" className="scroll-mt-20 bg-secondary/50 py-16 md:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-2">
+        <div>
+          <SectionTitle eyebrow="Onde estamos" title={<>Um espaço pensado <em className="text-brand">para você.</em></>} sub={SALON.address} />
+          <p className="flex items-center gap-2 text-sm text-muted-foreground"><Clock className="h-4 w-4 text-primary" />{SALON.hours}</p>
+          {PRODUCT.directionsUrl && <a className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground" href={PRODUCT.directionsUrl} target="_blank" rel="noopener noreferrer"><MapPin className="h-4 w-4" /> Ver rota</a>}
+        </div>
+        <div className="min-h-64 overflow-hidden rounded-3xl border bg-card shadow-soft">
+          {hasMap ? <iframe title="Mapa de localização do salão" src={PRODUCT.mapsEmbedUrl} width="100%" height="320" style={{border:0}} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : <div className="flex min-h-64 items-center justify-center p-8 text-center text-sm text-muted-foreground">Mapa e endereço serão configurados com os dados confirmados do estabelecimento.</div>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t bg-secondary/50">
@@ -305,7 +329,10 @@ function Footer() {
           <p className="flex gap-3"><Clock className="h-4 w-4 shrink-0 text-primary" />{SALON.hours}</p>
           <a href={SALON.contact} target="_blank" rel="noopener noreferrer" className="flex gap-3 font-medium text-primary hover:underline"><MessageCircle className="h-4 w-4 shrink-0" />Falar com a Convert Studio</a>
         </div>
-        <a href={SALON.contact} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-sm hover:text-primary">{SALON.contactLabel} <ExternalLink className="h-3 w-3" /></a>
+        <div className="grid content-start gap-3 text-sm">
+          <a href={SALON.contact} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-primary">{SALON.contactLabel} <ExternalLink className="h-3 w-3" /></a>
+          {PRODUCT.instagram && <a href={PRODUCT.instagram} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-primary"><ExternalLink className="h-4 w-4" />Instagram</a>}
+        </div>
       </div>
       <p className="border-t py-5 text-center text-xs text-muted-foreground">Studio Deluxe — site demonstrativo desenvolvido pela Convert Studio.</p>
     </footer>
