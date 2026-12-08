@@ -14,6 +14,7 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
   const [pro, setPro] = useState(NO_PREF);
   const [date, setDate] = useState("");
   const [period, setPeriod] = useState("");
+  const [time, setTime] = useState("");
   const [notes, setNotes] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
 
@@ -28,10 +29,10 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
     setServiceId(initialService);
     const s = SERVICES.find((x) => x.id === initialService);
     setStep(s ? (s.pros.length ? "pro" : "prefs") : "service");
-    setPro(NO_PREF); setDate(""); setPeriod(""); setNotes(""); setCopyStatus("");
+    setPro(NO_PREF); setDate(""); setPeriod(""); setTime(""); setNotes(""); setCopyStatus("");
   }, [open, initialService, onClose]);
 
-  const message = useMemo(() => service ? buildBookingMessage({ service: service.title, pro: hasPros ? pro : null, date, period, notes }) : "", [service, hasPros, pro, date, period, notes]);
+  const message = useMemo(() => service ? buildBookingMessage({ service: service.title, pro: hasPros ? pro : null, date, period, time, notes }) : "", [service, hasPros, pro, date, period, time, notes]);
   const waUrl = waLink(message);
   const copyRequest = async () => {
     try { await navigator.clipboard.writeText(message); setCopyStatus("Solicitação copiada."); }
@@ -52,8 +53,8 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
   const summary: [string, string][] = service ? [
     ["Serviço", service.title],
     ...(hasPros ? [["Profissional", pro] as [string, string]] : []),
-    ["Data", fmtDate(date)],
-    ["Período", period || "A combinar"],
+    ["Data preferida", fmtDate(date)],
+    ["Horário preferido", [period, time].filter(Boolean).join(" · ") || "A combinar"],
     ["Valor", "Sob consulta"],
     ...(notes.trim() ? [["Observação", notes.trim()] as [string, string]] : []),
   ] : [];
@@ -116,12 +117,16 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
               </label>
               <div className="grid gap-1.5">
                 <span className="text-sm font-medium">Período preferido <span className="text-muted-foreground">(opcional)</span></span>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   {PERIODS.map((p) => (
                     <Button variant="ghost" key={p} aria-pressed={period === p} onClick={() => setPeriod(period === p ? "" : p)} className={`rounded-xl border px-4 py-3 text-sm transition hover:border-primary ${period === p ? "border-primary bg-secondary font-medium" : ""}`}>{p}</Button>
                   ))}
                 </div>
               </div>
+              {period && <label className="grid gap-1.5">
+                <span className="text-sm font-medium">Horário específico <span className="text-muted-foreground">(opcional)</span></span>
+                <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="h-11 rounded-xl border bg-background px-3" />
+              </label>}
               <label className="grid gap-1.5">
                 <span className="text-sm font-medium">Observação <span className="text-muted-foreground">(opcional)</span></span>
                 <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Ex.: tenho uma foto de referência, prefiro depois das 15h…" className="rounded-xl border bg-background p-3 text-sm" />
@@ -138,13 +143,7 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
                   </div>
                 ))}
               </dl>
-              <div className="flex gap-3 rounded-2xl bg-secondary p-4 text-sm text-secondary-foreground">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <p>Isto é uma solicitação, não um agendamento confirmado. Pedido demonstrativo enviado à Convert Studio, não a um salão real.</p>
-              </div>
-              <label className="grid gap-2 text-sm font-medium">Mensagem da solicitação
-                <textarea readOnly value={message} rows={8} className="w-full rounded-xl border bg-background p-3 text-sm font-normal" />
-              </label>
+              <p className="text-xs leading-relaxed text-muted-foreground">Esta seleção não é uma reserva confirmada. A equipe confirmará a disponibilidade pelo WhatsApp.</p>
               {!waUrl && <p className="text-xs text-muted-foreground">Modo de demonstração: o número de WhatsApp precisa ser configurado. Você pode revisar e copiar sua solicitação.</p>}
               <p role="status" className="text-xs text-muted-foreground">{copyStatus}</p>
             </div>
@@ -155,12 +154,12 @@ export function BookingModal({ open, initialService, onClose }: { open: boolean;
           {(step === "pro" || step === "prefs") && <Button variant="ghost" onClick={next} className="h-12 w-full rounded-full bg-primary font-medium text-primary-foreground hover:opacity-90">{step === "prefs" ? "Ver resumo" : "Continuar"}</Button>}
           {step === "summary" && (
             <div className="grid gap-2">
-              <p className="text-center text-xs text-muted-foreground">{waUrl ? "Revise e envie sua solicitação pelo WhatsApp." : "Revise e copie sua solicitação."}</p>
+              <p className="text-center text-xs text-muted-foreground">{waUrl ? "Com suas preferências em mãos, envie sua solicitação pelo WhatsApp." : "Revise e copie sua solicitação."}</p>
               {waUrl && <Button asChild className="h-auto min-h-12 w-full whitespace-normal rounded-full bg-brand text-center font-medium text-primary-foreground hover:opacity-90">
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" data-testid="wa-link"><MessageCircle className="h-5 w-5" /> Enviar demonstração pelo WhatsApp</a>
+                <a href={waUrl} target="_blank" rel="noopener noreferrer" data-testid="wa-link"><MessageCircle className="h-5 w-5" /> Enviar solicitação pelo WhatsApp</a>
               </Button>}
-              <Button variant="outline" onClick={copyRequest} className="w-full rounded-full"><Copy /> Copiar solicitação</Button>
-              {waUrl && <p className="text-center text-xs text-muted-foreground">Destino: {SALON.contactLabel} · pedido de demonstração.</p>}
+              <Button variant="outline" onClick={copyRequest} className="w-full rounded-full"><Copy /> Copiar resumo</Button>
+
             </div>
           )}
           {step === "service" && <p className="text-center text-xs text-muted-foreground">Escolha um serviço para continuar</p>}
