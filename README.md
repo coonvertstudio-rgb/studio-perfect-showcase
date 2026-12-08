@@ -22,6 +22,16 @@ Studio Deluxe é uma marca/ambiente demonstrativo criado para apresentar o produ
 - Modal de pré-agendamento: escolha do serviço, preferências e resumo.
 - Mensagem final deixa claro que o salão confirma a disponibilidade; não há reserva automática.
 
+## Seções e recursos atuais
+
+- Hero, navegação mobile-first e letreiro de serviços.
+- Vitrine de serviços e pré-agendamento via WhatsApp.
+- Comparador antes/depois.
+- Bloco de autoridade/história configurável, inspirado em referências de projetos anteriores.
+- Avaliações demonstrativas com reputação configurável.
+- CTAs independentes para Google Reviews e Instagram.
+- FAQ, localização/mapa configurável e rodapé.
+
 ## Melhorias de produto planejadas
 
 - Adicionar localização configurável (endereço, mapa e link de rota), sem inventar dados.
