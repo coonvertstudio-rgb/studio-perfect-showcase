@@ -26,6 +26,13 @@ export const PRODUCT = {
   googleReviewsUrl: "",
   mapsEmbedUrl: "",
   directionsUrl: "",
+  ratingLabel: "Avaliações demonstrativas",
+  ratingValue: "",
+  reviewCount: "",
+  authorityEyebrow: "O diferencial do seu negócio",
+  authorityTitle: "Uma história que merece ser contada.",
+  authorityText: "Apresente a trajetória, a equipe, a experiência e os diferenciais que tornam seu atendimento único. Cada detalhe é configurado com informações reais do estabelecimento.",
+  authorityHighlight: "História, cuidado e identidade própria",
 };
 
 export const waLink = (msg: string) => SALON.whatsapp ? `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(msg)}` : null;
