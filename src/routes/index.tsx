@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
-import { ArrowRight, Award, MapPin, Clock, Star, ChevronDown, Menu, X, ExternalLink, MessageCircle, Instagram } from "lucide-react";
+import { ArrowRight, Award, MapPin, Clock, Star, ChevronDown, Menu, X, ExternalLink, MessageCircle, Instagram, Phone, Navigation } from "lucide-react";
 import { SALON, SERVICES, CATEGORIES, PRODUCT, PORTFOLIO, validatePortfolio } from "@/lib/salon";
 import { BookingModal } from "@/components/BookingModal";
 import { Button } from "@/components/ui/button";
@@ -36,6 +36,7 @@ function Index() {
       <Hero onBook={() => book()} />
       <ServiceMarquee />
       <Services onBook={book} />
+      <BrandsSection />
       <BeforeAfter />
       <AuthoritySection />
       <Reviews />
@@ -67,7 +68,7 @@ function Header({ onBook }: { onBook: () => void }) {
           {NAV.map(([l, h]) => <a key={h} href={h} className="text-muted-foreground transition hover:text-primary">{l}</a>)}
         </nav>
         <div className="flex items-center gap-1">
-          <button onClick={onBook} className="whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 sm:px-5">Solicitar horário</button>
+          <button onClick={onBook} className="whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 sm:px-5">Agendar</button>
           <button className="rounded-full p-2 md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
         </div>
       </div>
@@ -97,7 +98,7 @@ function Hero({ onBook }: { onBook: () => void }) {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button onClick={onBook} className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-medium text-primary-foreground shadow-soft transition hover:opacity-90">
-              Solicitar horário <ArrowRight className="h-4 w-4" />
+              Agendar <ArrowRight className="h-4 w-4" />
             </button>
             <a href="#servicos" className="rounded-full border bg-card px-7 py-3.5 font-medium transition hover:border-primary">Ver serviços</a>
           </div>
@@ -171,15 +172,32 @@ function Services({ onBook }: { onBook: (id: string) => void }) {
                 <h3 className="font-display text-2xl leading-tight">{s.title}</h3>
                 <p className="mt-2 flex-1 text-sm text-muted-foreground">{s.copy}</p>
                 <p className="mt-4 text-xs uppercase tracking-wider text-primary">Valor sob consulta</p>
-                <button onClick={() => onBook(s.serviceId)} className="mt-3 rounded-full border border-primary px-4 py-2.5 text-sm font-medium text-primary transition hover:bg-primary hover:text-primary-foreground">Solicitar horário</button>
+                <button onClick={() => onBook(s.serviceId)} className="mt-3 rounded-full border border-primary px-4 py-2.5 text-sm font-medium text-primary transition hover:bg-primary hover:text-primary-foreground">Agendar</button>
               </div>
             </article>
           ))}
         </div>
         <p className="mt-8 text-center text-sm text-muted-foreground">
-          Não sabe qual escolher?{" "}
-          <Button variant="link" onClick={() => onBook("")} className="h-auto p-0 font-medium">Veja as opções.</Button>
+          {PRODUCT.phoneHref ? <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-3 rounded-3xl border border-primary/15 bg-card px-6 py-7 text-center shadow-soft"><p className="font-display text-2xl">{PRODUCT.phoneHelpTitle}</p><p className="max-w-xl text-sm text-muted-foreground">{PRODUCT.phoneHelpDescription}</p><a href={PRODUCT.phoneHref} className="mt-2 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"><Phone className="h-4 w-4" /> Ligar para {PRODUCT.phoneLabel}</a></div> : <p className="mt-8 text-center text-sm text-muted-foreground">Precisa de orientação? Entre em contato com o salão para escolher o procedimento ideal.</p>}
         </p>
+      </div>
+    </section>
+  );
+}
+
+function BrandsSection() {
+  if (!PRODUCT.brands.length) return null;
+  return (
+    <section id="marcas" className="scroll-mt-20 py-14 md:py-20">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-primary">{PRODUCT.brandsEyebrow}</p>
+          <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{PRODUCT.brandsTitle}</h2>
+          <p className="mt-3 text-sm text-muted-foreground">{PRODUCT.brandsDescription}</p>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          {PRODUCT.brands.map((brand) => <span key={brand} className="rounded-2xl border bg-card px-6 py-4 font-display text-xl font-semibold tracking-wide shadow-soft">{brand}</span>)}
+        </div>
       </div>
     </section>
   );
@@ -321,9 +339,12 @@ function LocationSection() {
     <section id="localizacao" className="scroll-mt-20 bg-secondary/50 py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-2">
         <div>
-          <SectionTitle eyebrow="Onde estamos" title={<>Um espaço pensado <em className="text-brand">para você.</em></>} sub={SALON.address} />
-          <p className="flex items-center gap-2 text-sm text-muted-foreground"><Clock className="h-4 w-4 text-primary" />{SALON.hours}</p>
-          {PRODUCT.directionsUrl && <a className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground" href={PRODUCT.directionsUrl} target="_blank" rel="noopener noreferrer"><MapPin className="h-4 w-4" /> Ver rota</a>}
+          <SectionTitle eyebrow="Onde estamos" title={PRODUCT.locationTitle} sub={SALON.address} />
+          <div className="mt-4 grid gap-3 text-sm text-muted-foreground">
+            {SALON.hours && <p className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{SALON.hours}</p>}
+            {PRODUCT.phoneHref && <a href={PRODUCT.phoneHref} className="flex items-center gap-2 font-medium text-primary hover:underline"><Phone className="h-4 w-4" />Telefone {PRODUCT.phoneLabel}</a>}
+          </div>
+          {PRODUCT.directionsUrl && <a className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground" href={PRODUCT.directionsUrl} target="_blank" rel="noopener noreferrer"><Navigation className="h-4 w-4" /> Traçar rota</a>}
         </div>
         <div className="min-h-64 overflow-hidden rounded-3xl border bg-card shadow-soft">
           {hasMap ? <iframe title="Mapa de localização do salão" src={PRODUCT.mapsEmbedUrl} width="100%" height="320" style={{border:0}} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : <div className="flex min-h-64 items-center justify-center p-8 text-center text-sm text-muted-foreground">Mapa e endereço serão configurados com os dados confirmados do estabelecimento.</div>}
